@@ -17,7 +17,6 @@ a{color:var(--accent);text-decoration:none}a:hover,a:focus-visible{text-decorati
 .deck{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;max-width:1900px;margin:auto;background:radial-gradient(ellipse at 86% 34%,#17363f 0%,var(--bg) 50%,#071116 95%)}
 header,footer{display:flex;align-items:center;gap:.7rem;padding:.8rem clamp(1rem,4vw,4rem);z-index:2}
 header{border-bottom:1px solid #78909a3b;justify-content:space-between}
-header strong{font-size:.85rem;letter-spacing:.12em;text-transform:uppercase}header .toolbar{display:flex;gap:.45rem}
 footer{border-top:1px solid #78909a3b;justify-content:space-between}
 .footer-buttons{display:flex;gap:.5rem}.next{background:var(--accent);color:#07191b;font-weight:800}.next:hover{background:#c5f6e9}
 .count{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
@@ -57,10 +56,8 @@ canvas{display:block;width:100%;height:auto;border-radius:.65rem;background:#081
 .number{font-weight:800;color:var(--sun);font-size:clamp(2.7rem,7vw,7rem);line-height:.95;margin:.35rem 0}
 .sources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem 1.5rem;padding-left:1.55rem;font-size:clamp(.84rem,1.16vw,1.12rem);line-height:1.43}
 .sources li{padding:.26em 0;border-bottom:1px solid #34515a}
-dialog{color:var(--ink);background:#10232d;border:1px solid var(--line);border-radius:1rem;padding:1.4rem;width:min(34rem,95vw);max-height:85svh}dialog::backdrop{background:#000a}dialog h2{font-size:1.9rem}#chapter-list{display:grid;gap:.36rem;margin:.8rem 0}#chapter-list button{text-align:left}#chapter-list button[aria-current=true]{border-color:var(--accent);color:var(--accent)}
 @media(max-width:700px){.split{grid-template-columns:1fr}.globe-stage{width:min(83%,430px)}.sources{grid-template-columns:1fr}header,footer{padding:.65rem .8rem}header strong{font-size:.65rem}.footer-hint{display:none}.slide{padding:1.25rem 1rem}.flow{gap:.1rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media print{body,.deck{background:#fff;color:#111}header,footer,dialog{display:none!important}.slide,.slide[hidden]{display:block;break-after:page;padding:1.2rem}p.lead,.small,.fact p,.panel p,.eyebrow,a,.orbit-list b,.flow b{color:#163b40}.panel{background:#fff}.split{grid-template-columns:1fr 1fr}}
 
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .slide:not(:last-child){user-select:none}
@@ -85,10 +82,7 @@ dialog{color:var(--ink);background:#10232d;border:1px solid var(--line);border-r
 @media(max-width:405px){.star-buttons{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 :root{--deck-height:100vh}
-:root:has(dialog[open]){overflow:hidden}
 .deck{min-height:100vh;min-height:100svh}
-header .toolbar{flex-wrap:wrap;justify-content:flex-end}
-footer .run-clock{font-size:.85rem;font-variant-numeric:tabular-nums;color:var(--sun);min-width:3.35rem;text-align:right}
 .slide.active{animation:slide-appear .36s ease-out both}
 @keyframes slide-appear{from{opacity:.55}to{opacity:1}}
 .slide.active .enter{animation-duration:.7s}
@@ -105,22 +99,16 @@ footer .run-clock{font-size:.85rem;font-variant-numeric:tabular-nums;color:var(-
   .slide{padding-block:clamp(1.5rem,4.5vh,3.8rem)}
   .slide .globe-stage{max-height:64vh;width:min(100%,64vh)}
 }
-@media(max-width:700px){header .toolbar button{padding:.45em .55em;font-size:.76rem}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 header{background:#0a1a21}
 header strong{color:#eef7f2}
-header .toolbar #autoplay{background:var(--accent);color:#071b1d;font-weight:800;border-color:var(--accent)}
-header .toolbar #autoplay:hover{background:#ccf7e9}
-header .toolbar #autoplay[aria-pressed=true]{background:#422d19;color:#fff1d9;border-color:#e4b36d}
 footer{background:#09171d}
 .slide-position{display:flex;gap:.65rem;align-items:baseline;min-width:0}
 #current-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:.85rem}
 .media-card{background:linear-gradient(145deg,#152a32,#0b1d26 70%);border-color:#45616b}
 .mission-video{border-color:#577482}
 .star-buttons button{min-height:2.65rem}
-#chapter-list button{padding:.65em .85em}
-#chapter-list button[aria-current=true]{background:#204440}
 @media(min-width:701px){#current-title{max-width:22vw}}
 @media(max-width:700px){
   header{align-items:flex-start}
@@ -130,7 +118,6 @@ footer{background:#09171d}
   #current-title{display:none}
   footer .count{font-size:.83rem}
 }
-@media(max-width:370px){footer .run-clock{display:none}}
 
 .orbit-heading{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-bottom:.7rem}
 .orbit-heading strong{color:var(--accent);font-size:clamp(.95rem,1.7vw,1.5rem)}
@@ -142,14 +129,49 @@ footer{background:#09171d}
 .tech-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
 .tech-grid article{min-width:0}
 @media(max-width:445px){.tech-grid{grid-template-columns:1fr}}
+
+:root{--ink:#f7f9ff;--muted:#bed1e9;--accent:#8ef6df;--sun:#ffd18a;--line:#497696;--bg:#0a1633}
+body{background:#060c22}
+.deck{max-width:none;background:radial-gradient(ellipse at 83% 35%,#203d76 0%,#101e48 31%,#09132f 70%,#0a1028 100%)}
+header,footer{background:#0b1535}
+header strong{color:#f3faff;font-size:clamp(.7rem,1.1vw,.98rem);font-weight:800;letter-spacing:.09em}
+.header-topic{color:var(--muted);font-size:.85rem;text-align:right}
+.slide{max-width:1900px;margin-inline:auto}
+.eyebrow{color:#9bf9eb}
+h2{font-weight:850;font-size:clamp(2.4rem,5vw,5.55rem)}
+.panel,.media-card{background:linear-gradient(135deg,#172a54,#10213e);border-color:#527696}
+.fact{border-color:#9f8cff}
+.next{background:#8ef6df}
+.progress span{background:linear-gradient(90deg,#9c94ff,#8ef6df)}
+.slide.active .enter{animation:deck-arrive .65s cubic-bezier(.18,.75,.22,1) both}
+.slide.active .enter:nth-child(2){animation-delay:.10s}
+@keyframes deck-arrive{from{opacity:0;transform:translate3d(calc(var(--direction,1) * 35px),14px,0) scale(.975)}to{opacity:1;transform:none}}
+#deck-loading:not([hidden]){position:fixed;inset:0;z-index:10;display:grid;align-content:center;justify-items:center;gap:1rem;pointer-events:none;background:radial-gradient(circle,#182d65,#080f29);color:#e9f2ff}
+#deck-loading i{display:block;width:3.5rem;aspect-ratio:1;border:2px solid #4b648c;border-top-color:#94ffe5;border-radius:50%;animation:loading-orbit .8s linear infinite}
+@keyframes loading-orbit{to{transform:rotate(360deg)}}
+.star-poster{position:relative;height:clamp(145px,25vh,255px);isolation:isolate;overflow:hidden;border:1px solid #597fae;border-radius:1rem;background:radial-gradient(ellipse at 35% 35%,#263c7e,#07112d 75%)}
+.star-poster span{position:absolute;color:#e3efff;font-weight:800;display:flex;align-items:center;gap:.45rem;z-index:1}
+.star-poster span::before{content:"";width:.57rem;aspect-ratio:1;border-radius:50%;background:#faffff;box-shadow:0 0 13px 4px #86d9ff;animation:star-breathe 2.8s ease-in-out infinite alternate}
+.star-poster .vega{left:22%;top:17%}.star-poster .deneb{left:68%;top:27%}.star-poster .altair{left:43%;top:77%}
+.triangle-line{position:absolute;inset:0;background:#88bfff4f;clip-path:polygon(23% 21%,69% 31%,44% 81%,23% 21%,24% 23%,45% 78%,67% 32%,24% 23%)}
+@keyframes star-breathe{to{box-shadow:0 0 18px 6px #a1c8fe}}
+.mission-card{border-left:3px solid #b2a4ff}.mission-card:nth-child(2){border-left-color:#77ebdf}.mission-card:nth-child(3){border-left-color:#ffd18a}
+.score-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.board-list{margin:.6rem 0;padding:0;counter-reset:rank;list-style:none}
+.board-list li{display:grid;grid-template-columns:1.2em minmax(0,1fr) auto;align-items:center;gap:.5em;padding:.56em 0;border-top:1px solid #7399bc50;overflow-wrap:anywhere}
+.board-list li::before{counter-increment:rank;content:counter(rank);color:var(--sun);font-weight:800}
+.board-list b{color:var(--accent);white-space:nowrap}
+@media(max-width:950px){.score-grid{grid-template-columns:1fr}}
+@media print{#deck-loading{display:none!important}}
 </style>
+<div id="deck-loading" hidden role="status" aria-live="polite"><i></i><strong>Preparing for orbit</strong></div>
 <div class="deck">
-<header><strong>Mad about Technology</strong><div class="toolbar"><button id="autoplay" type="button" aria-pressed="false">Play 2 min</button><button id="chapters" type="button">Slides</button><button id="full" type="button">Full screen</button></div></header>
+<header><strong>Mad about Technology</strong><span class="header-topic">Satellites and their uses</span></header>
 <main id="slides">
 <section class="slide active" data-title="Satellites and their uses">
   <div class="split">
     <div class="enter"><p class="eyebrow">Space technology</p><h1>Satellites and <span class="accent">their uses</span></h1><p class="lead">How machines in orbit help us find our way, stay connected and see our planet change.</p></div>
-    <figure class="figure panel media-card enter"><video id="earth-video" class="mission-video" controls playsinline muted preload="metadata" aria-label="Eight-second visualization of Earth rotating"><source src="media/earth-rotation.mp4" type="video/mp4"></video><figcaption class="small">Earth rotating, visualized with NASA Blue Marble imagery.</figcaption></figure>
+    <figure class="figure panel media-card enter"><video id="earth-video" class="mission-video" playsinline muted preload="auto" aria-label="Eight-second visualization of Earth rotating"><source src="media/earth-rotation.mp4" type="video/mp4"></video><figcaption class="small">Earth rotating, visualized with NASA Blue Marble imagery.</figcaption></figure>
   </div>
 </section>
 <section class="slide" hidden data-title="What is a satellite?">
@@ -209,7 +231,7 @@ footer{background:#09171d}
 <section class="slide" hidden data-title="Satellite communications">
   <div class="split">
     <div class="enter"><p class="eyebrow">Communications</p><h2>Send a signal across the horizon.</h2><p class="lead">A ground station beams a signal up. A communications satellite relays it down to a receiver far away.</p></div>
-    <div class="stack enter"><figure class="figure panel media-card"><video id="relay-video" class="mission-video" controls playsinline muted preload="metadata" aria-label="Eight-second animation of an uplink and downlink"><source src="media/radio-relay.mp4" type="video/mp4"></video><figcaption class="small">The yellow pulse traces the uplink and downlink.</figcaption></figure><div class="panel"><h3>ISRO’s INSAT and GSAT</h3><p>Satellite links support TV broadcasts. ISRO has also supported remote education and telemedicine using satellite communications.</p></div></div>
+    <div class="stack enter"><figure class="figure panel media-card"><video id="relay-video" class="mission-video" playsinline muted preload="metadata" aria-label="Eight-second animation of an uplink and downlink"><source src="media/radio-relay.mp4" type="video/mp4"></video><figcaption class="small">The yellow pulse traces the uplink and downlink.</figcaption></figure><div class="panel"><h3>ISRO’s INSAT and GSAT</h3><p>Satellite links support TV broadcasts. ISRO has also supported remote education and telemedicine using satellite communications.</p></div></div>
   </div>
 </section>
 <section class="slide" hidden data-title="Science in orbit">
@@ -224,15 +246,45 @@ footer{background:#09171d}
     <div class="enter"><p class="eyebrow">Exhibition game</p><h2>How ORBIT works</h2><p class="lead">In <strong>ORBIT: ISS RESCUE</strong>, you pilot a spacecraft around Earth and the International Space Station. Play solo or race a friend on the same screen.</p><p class="small">It’s a game set in orbit. The course and rescue tasks are fictional.</p></div>
     <div class="stack enter">
       <div class="ring-preview" role="img" aria-label="Illustration of blue and orange checkpoint rings"><i class="ring"></i><i class="ring"></i><span class="target">ORION</span></div>
-      <article class="panel"><h3>Launch a 90-second match</h3><p>Follow the marker to your next ring. Pass through rings, pick up data capsules and rescue satellites to score points. In a two-player match, the higher score wins.</p></article>
+      <article class="panel"><h3>Launch a 90-second match</h3><p>Follow the marker to your next ring. Detour for star and spacecraft targets or rescue a satellite to earn more points. In a two-player match, the higher score wins.</p></article>
       <article class="panel"><h3>Fly your way</h3><p>Steer with a controller or keyboard. Brake with L2 or the S key for Player 1 and switch between cockpit and chase views.</p></article>
     </div>
   </div>
 </section>
 <section class="slide" hidden data-title="The constellations behind the checkpoints">
   <div class="split">
-    <div class="enter"><p class="eyebrow">Reading the night sky</p><h2>What are constellations?</h2><p class="lead">Astronomers divide the sky into 88 named regions called constellations. The familiar figures connect bright stars as we see them from Earth. Those stars can be very far apart in space.</p><p class="small">ORBIT names its eight checkpoints after real constellations. Select a name to see the pattern that inspired its checkpoint sign.</p></div>
+    <div class="enter"><p class="eyebrow">Reading the night sky</p><h2>What are constellations?</h2><p class="lead">Astronomers divide the sky into 88 named regions called constellations. The familiar figures connect bright stars as we see them from Earth. Those stars can be very far apart in space.</p><p class="small">Eight ORBIT rings use constellation names. Four more have star names. Select a name to see the pattern that inspired its checkpoint sign.</p></div>
     <figure class="figure panel enter"><canvas id="star-chart" width="620" height="310" role="img" aria-label="Star pattern for Orion"></canvas><div id="star-buttons" class="star-buttons" aria-label="Choose a constellation"></div><figcaption id="star-caption" class="small" aria-live="polite">Orion · The Hunter. Look for the three stars in his belt.</figcaption></figure>
+  </div>
+</section>
+<section class="slide" hidden data-title="Stars on the course">
+  <div class="split">
+    <div class="enter">
+      <p class="eyebrow">Flight guide · Stars</p><h2>Find your way by the stars</h2>
+      <p class="lead">Look for Polaris, Sirius, Vega and Altair on the course. The rings borrow their names. The real stars are far beyond Earth orbit.</p>
+      <div class="fact"><h3>Try this under a clear sky</h3><p>Find the two outer stars on the Big Dipper’s bowl. Trace a line through them and away from the bowl to find Polaris near true north.</p></div>
+    </div>
+    <div class="stack enter">
+      <div class="star-poster" aria-label="Schematic of the Summer Triangle" role="img">
+        <i class="triangle-line"></i><span class="vega">Vega</span><span class="deneb">Deneb</span><span class="altair">Altair</span>
+      </div>
+      <article class="panel"><h3>Three stars, one triangle</h3><p>Vega is in Lyra, Deneb is in Cygnus and Altair is in Aquila. Together they form the Summer Triangle.</p></article>
+      <article class="panel"><h3>More names to spot</h3><p>Sirius is the brightest star in our night sky. Rigel marks a foot of Orion. Arcturus is a bright star in Boötes.</p></article>
+    </div>
+  </div>
+</section>
+<section class="slide" hidden data-title="Spacecraft on the course">
+  <div class="split">
+    <div class="enter">
+      <p class="eyebrow">Flight guide · Spacecraft</p><h2>What each spacecraft does</h2>
+      <p class="lead">The glowing targets borrow names from real spacecraft. Some carry people, some take pictures and some explore other planets.</p>
+      <div class="fact"><h3>Radio connects them all</h3><p>Even spacecraft far from Earth send measurements and receive commands by radio. Signals from Voyager 1 take many hours to reach us.</p></div>
+    </div>
+    <div class="stack enter">
+      <article class="panel mission-card"><h3>Carry a crew</h3><p>Crew Dragon carries astronauts to the ISS. NASA’s Orion is built for Artemis missions to the Moon.</p></article>
+      <article class="panel mission-card"><h3>Observe from orbit</h3><p>Hubble stays in Earth orbit and uses its telescope to study stars, galaxies and planets.</p></article>
+      <article class="panel mission-card"><h3>Explore the outer Solar System</h3><p>Pioneer 10 flew past Jupiter. Voyager 1 visited Jupiter and Saturn. Cassini orbited Saturn, and New Horizons flew past Pluto.</p></article>
+    </div>
   </div>
 </section>
 <section class="slide" hidden data-title="Behind the game">
@@ -250,6 +302,15 @@ footer{background:#09171d}
       <article class="panel"><h3>Browser APIs</h3><p>Gamepad API reads the controller and Web Audio plays sound.</p></article>
       <article class="panel"><h3>Vite</h3><p>Builds the files the browser needs to run the game.</p></article>
       <article class="panel"><h3>GitHub + Vercel</h3><p>GitHub tracks the code. Vercel publishes the game.</p></article>
+    </div>
+  </div>
+</section>
+<section class="slide" id="top-pilot" hidden data-title="Top Pilot">
+  <div class="split">
+    <div class="enter"><p class="eyebrow">Festival leaderboard</p><h2>Top Pilot</h2><p class="lead">Fly a 90-second match in ORBIT, then choose <strong>Post score</strong> on the results screen. Look for your callsign here.</p><p class="small">Only scores players choose to share appear here.</p></div>
+    <div class="score-grid enter">
+      <article class="panel"><h3>Solo</h3><ol id="board-solo" class="board-list"></ol><p id="status-solo" role="status">Loading leaderboard…</p></article>
+      <article class="panel"><h3>Split screen</h3><ol id="board-split" class="board-list"></ol><p id="status-split" role="status">Loading leaderboard…</p></article>
     </div>
   </div>
 </section>
@@ -273,38 +334,23 @@ footer{background:#09171d}
     <li>NASA. <a href="https://www.nasa.gov/missions/station/spot-the-station-frequently-asked-questions/">Spot the Station FAQ</a>.</li>
     <li>GPS.gov. <a href="https://archive.gps.gov/applications/timing/">Timing Applications</a>.</li>
     <li>ORBIT: ISS RESCUE. <a href="https://github.com/pranayvats/the-orbit">Source repository</a>.</li>
-    <li>ORBIT: ISS RESCUE. <a href="https://github.com/pranayvats/the-orbit/pull/2">Game rules and checkpoint course</a>.</li>
+    <li>NASA Night Sky Network. <a href="https://science.nasa.gov/solar-system/what-is-the-north-star-and-how-do-you-find-it/">Find Polaris</a>, <a href="https://science.nasa.gov/skywatching/faq/">Sirius</a> and <a href="https://science.nasa.gov/solar-system/skywatching/night-sky-network/summer-triangle-corner-altair/">the Summer Triangle</a>.</li>
+    <li>National Astronomical Observatory of Japan. <a href="https://eco.mtk.nao.ac.jp/koyomi/faq/stars.html.en">Glossary of major stars</a>.</li>
+    <li>NASA. <a href="https://www.nasa.gov/humans-in-space/orion-spacecraft/orion-overview/">Orion</a> and <a href="https://www.nasa.gov/commercialcrew/">Commercial Crew</a>.</li>
+    <li>NASA and JPL. <a href="https://www.jpl.nasa.gov/missions/voyager-1/">Voyager 1</a>, <a href="https://science.nasa.gov/mission/cassini/">Cassini</a>, <a href="https://science.nasa.gov/mission/pioneer-10/">Pioneer 10</a> and <a href="https://science.nasa.gov/mission/new-horizons/">New Horizons</a>.</li>
   </ol></div>
 </section>
 </main>
-<footer aria-label="Presentation controls"><div class="slide-position"><span class="count" id="count">01 / 12</span><span id="current-title" aria-hidden="true"></span></div><span id="slide-status" class="sr-only" role="status"></span><div class="progress" aria-hidden="true"><span id="bar"></span></div><span id="run-clock" class="run-clock" hidden></span><span class="small footer-hint">← / → to move</span><div class="footer-buttons"><button id="back" type="button">Back</button><button id="next" class="next" type="button">Next →</button></div></footer>
+<footer aria-label="Presentation controls"><div class="slide-position"><span class="count" id="count">01 / 12</span><span id="current-title" aria-hidden="true"></span></div><span id="slide-status" class="sr-only" role="status"></span><div class="progress" aria-hidden="true"><span id="bar"></span></div><span class="small footer-hint">← / → to move</span><div class="footer-buttons"><button id="back" type="button">Back</button><button id="next" class="next" type="button">Next →</button></div></footer>
 </div>
-<dialog id="chapter-dialog" aria-labelledby="chapter-title"><h2 id="chapter-title">Slides</h2><div id="chapter-list"></div><form method="dialog"><button>Close</button></form></dialog>
 <script>
 const slides = [...document.querySelectorAll('.slide')];
-const chapters = document.querySelector('#chapter-dialog');
 const back = document.querySelector('#back');
 const next = document.querySelector('#next');
-const full = document.querySelector('#full');
 const counter = document.querySelector('#count');
 const bar = document.querySelector('#bar');
-const autoplay = document.querySelector('#autoplay');
-const runClock = document.querySelector('#run-clock');
-const timings = [8,8,15,11,10,11,10,7,9,11,12,8];
-const totalTime = timings.reduce((sum, value) => sum + value, 0);
-let runStart = null;
-let runTimer = 0;
-
-function stopRun() {
-  runStart = null;
-  clearInterval(runTimer);
-  autoplay.textContent = 'Play 2 min';
-  autoplay.setAttribute('aria-pressed', 'false');
-  runClock.hidden = true;
-}
 
 function manual(target) {
-  stopRun();
   const enteringBackwards = target === orbitSlideIndex && index > orbitSlideIndex;
   show(target, enteringBackwards ? orbitFigures.length - 1 : 0);
 }
@@ -313,7 +359,6 @@ function step(direction) {
   if (index === orbitSlideIndex) {
     const figure = orbitFigureIndex + direction;
     if (figure >= 0 && figure < orbitFigures.length) {
-      stopRun();
       selectOrbit(figure);
       return;
     }
@@ -321,49 +366,48 @@ function step(direction) {
   manual(direction === 1 && index === slides.length - 1 ? 0 : index + direction);
 }
 
-function updateRun() {
-  if (runStart === null) return;
-  const elapsed = (performance.now() - runStart) / 1000;
-  let boundary = 0;
-  const destination = timings.findIndex(duration => elapsed < (boundary += duration));
-  if (destination === -1) {
-    show(slides.length - 1);
-    stopRun();
-    return;
-  }
-  const left = Math.ceil(totalTime - elapsed);
-  runClock.textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0');
-  show(destination);
-  if (destination === orbitSlideIndex) {
-    const secondsOnSlide = elapsed - (boundary - timings[destination]);
-    selectOrbit(Math.min(orbitFigures.length - 1, Math.floor(secondsOnSlide / 5)));
-  }
-}
-
-autoplay.addEventListener('click', () => {
-  if (runStart !== null) { stopRun(); return; }
-  runStart = performance.now();
-  autoplay.textContent = 'Stop autoplay';
-  autoplay.setAttribute('aria-pressed', 'true');
-  runClock.hidden = false;
-  updateRun();
-  playSlideVideo();
-  runTimer = setInterval(updateRun, 100);
-});
-
 function playSlideVideo() {
   const video = slides[index].querySelector('video');
-  if (video && runStart !== null && !motion.matches) video.play().catch(() => {});
+  if (video && !motion.matches && !document.hidden) {
+    video.muted = true;
+    video.play().catch(() => {});
+  }
 }
 
-const chapterButtons = slides.map((slide, index) => {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.textContent = `${index + 1}. ${slide.dataset.title}`;
-  button.addEventListener('click', () => { chapters.close(); manual(index); });
-  document.querySelector('#chapter-list').append(button);
-  return button;
-});
+const pilotSlide = document.querySelector('#top-pilot');
+const scoreEndpoint = 'https://qmszdgytrkdysjoneshs.supabase.co/rest/v1/orbit_festival_scores';
+const scoreKey = 'sb_publishable_TjhQNof8Z4c58UrlTW02Zg_X_PKLsVq';
+let boardTimer;
+let boardRequest;
+async function refreshBoard() {
+  if (document.hidden) return;
+  boardRequest?.abort();
+  const controller = new AbortController();
+  boardRequest = controller;
+  await Promise.all(['solo', 'split'].map(async (mode) => {
+    const list = document.querySelector('#board-' + mode);
+    const status = document.querySelector('#status-' + mode);
+    try {
+      const query = '?select=nickname,score&mode=eq.' + mode + '&order=score.desc,posted_at.asc&limit=5';
+      const response = await fetch(scoreEndpoint + query, { headers: { apikey: scoreKey }, signal: controller.signal });
+      if (!response.ok) throw new Error('Leaderboard unavailable');
+      const scores = await response.json();
+      if (controller.signal.aborted) return;
+      list.replaceChildren(...scores.map(({ nickname, score }) => {
+        const row = document.createElement('li');
+        const name = document.createElement('span');
+        const points = document.createElement('b');
+        name.textContent = nickname;
+        points.textContent = score.toLocaleString('en-IN') + ' pts';
+        row.append(name, points);
+        return row;
+      }));
+      status.textContent = scores.length ? '' : 'No scores posted yet.';
+    } catch {
+      if (!controller.signal.aborted) status.textContent = 'Leaderboard is unavailable. Retrying…';
+    }
+  }));
+}
 let index = 0;
 let flightFrame = 0;
 function show(target, firstOrbitFigure = 0) {
@@ -378,13 +422,11 @@ function show(target, firstOrbitFigure = 0) {
       if (video.readyState) video.currentTime = 0;
     }
   }
-  playSlideVideo();
   slides[index].style.setProperty('--direction', direction);
   for (const [position, slide] of slides.entries()) {
     const active = position === index;
     slide.hidden = !active;
     slide.classList.toggle('active', active);
-    chapterButtons[position].setAttribute('aria-current', String(active));
   }
   counter.textContent = `${String(index + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
   document.querySelector('#current-title').textContent = slides[index].dataset.title;
@@ -398,26 +440,27 @@ function show(target, firstOrbitFigure = 0) {
   else cancelAnimationFrame(flightFrame);
   if (slides[index].contains(starChart)) drawStars(currentConstellation);
   else cancelAnimationFrame(starFrame);
+  playSlideVideo();
+  clearInterval(boardTimer);
+  boardRequest?.abort();
+  if (slides[index] === pilotSlide) {
+    refreshBoard();
+    boardTimer = setInterval(refreshBoard, 15000);
+  }
 }
 back.addEventListener('click', () => step(-1));
 next.addEventListener('click', () => step(1));
-document.querySelector('#chapters').addEventListener('click', () => { stopRun(); chapters.showModal(); });
-if (!document.fullscreenEnabled) full.hidden = true;
-full.addEventListener('click', async () => {
-  try {
-    if (document.fullscreenElement) await document.exitFullscreen();
-    else await document.documentElement.requestFullscreen();
-  } catch { full.hidden = true; }
-});
-document.addEventListener('fullscreenchange', () => {
-  full.textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen';
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) slides[index].querySelector('video')?.pause();
+  else {
+    playSlideVideo();
+    if (slides[index] === pilotSlide) refreshBoard();
+  }
 });
 document.addEventListener('keydown', event => {
-  if (chapters.open || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   const direction = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[event.key];
   if (!direction && event.key !== 'Home' && event.key !== 'End') return;
-  // Let the video player handle its own transport keys.
-  if (event.target instanceof Element && event.target.closest('video')) return;
   event.preventDefault();
   if (event.repeat) return;
   if (direction) {
@@ -440,7 +483,6 @@ const orbitFigures = [
 let orbitFigureIndex = -1;
 for (const [figure, button] of orbitButtons.entries()) {
   button.addEventListener('click', () => {
-    stopRun();
     selectOrbit(figure);
   });
 }
@@ -481,7 +523,7 @@ function drawOrbit(speed) {
     ctx.setLineDash([]);
     if (earth.complete && earth.naturalWidth) ctx.drawImage(earth,245,133,130,130);
     else {ctx.fillStyle='#286486';ctx.beginPath();ctx.arc(310,198,65,0,Math.PI*2);ctx.fill();}
-    const limit = motion.matches ? points.length : Math.min(points.length, 1 + Math.floor((now - started) * points.length / 1600));
+    const limit = motion.matches ? points.length : Math.min(points.length, 1 + Math.floor(Math.max(0, now - started) * points.length / 1600));
     ctx.strokeStyle = '#a8efdd';ctx.lineWidth = 2;
     ctx.beginPath();ctx.moveTo(...points[0]);
     for (const point of points.slice(1,limit)) ctx.lineTo(...point);
@@ -513,7 +555,6 @@ const starButtons = constellations.map(({name}, choice) => {
   button.textContent = name;
   button.setAttribute('aria-pressed', String(choice === currentConstellation));
   button.addEventListener('click', () => {
-    stopRun();
     currentConstellation = choice;
     starButtons.forEach((item, position) => item.setAttribute('aria-pressed', String(position === choice)));
     document.querySelector('#star-caption').textContent = `${name} · ${descriptions[choice]}`;
@@ -538,7 +579,7 @@ function drawStars(choice) {
   const started = performance.now();
   function paint(now) {
     starContext.clearRect(0,0,620,310);
-    const progress = motion.matches ? 1 : Math.min(1,(now-started)/760);
+    const progress = motion.matches ? 1 : Math.min(1,Math.max(0,now-started)/760);
     starContext.strokeStyle = '#81d6e5';
     starContext.lineWidth = 2;
     for (const line of figure) {
@@ -564,6 +605,19 @@ function drawStars(choice) {
   paint(started);
 }
 
+const cover = document.querySelector('#deck-loading');
+const firstVideo = document.querySelector('#earth-video');
+if (!motion.matches && firstVideo.readyState < 2 && !firstVideo.error) {
+  cover.hidden = false;
+  function ready() {
+    cover.hidden = true;
+    firstVideo.removeEventListener('loadeddata', ready);
+    firstVideo.removeEventListener('error', ready);
+  }
+  firstVideo.addEventListener('loadeddata', ready);
+  firstVideo.addEventListener('error', ready);
+  setTimeout(ready, 1400);
+}
 show(0);
 </script>
 <!-- Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans) PlusJakartaSans-Italic[wght].ttf: Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans)
