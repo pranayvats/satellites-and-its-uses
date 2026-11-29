@@ -107,9 +107,33 @@ footer .run-clock{font-size:.85rem;font-variant-numeric:tabular-nums;color:var(-
 }
 @media(max-width:700px){header .toolbar button{padding:.45em .55em;font-size:.76rem}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:#0a1a21}
+header strong{color:#eef7f2}
+header .toolbar #autoplay{background:var(--accent);color:#071b1d;font-weight:800;border-color:var(--accent)}
+header .toolbar #autoplay:hover{background:#ccf7e9}
+header .toolbar #autoplay[aria-pressed=true]{background:#422d19;color:#fff1d9;border-color:#e4b36d}
+footer{background:#09171d}
+.slide-position{display:flex;gap:.65rem;align-items:baseline;min-width:0}
+#current-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:.85rem}
+.media-card{background:linear-gradient(145deg,#152a32,#0b1d26 70%);border-color:#45616b}
+.mission-video{border-color:#577482}
+.star-buttons button{min-height:2.65rem}
+#chapter-list button{padding:.65em .85em}
+#chapter-list button[aria-current=true]{background:#204440}
+@media(min-width:701px){#current-title{max-width:22vw}}
+@media(max-width:700px){
+  header{align-items:flex-start}
+  header strong{max-width:9rem;line-height:1.5}
+  .slide .split{gap:1.25rem}
+  footer{position:sticky;bottom:0;gap:.5rem}
+  #current-title{display:none}
+  footer .count{font-size:.83rem}
+}
+@media(max-width:370px){footer .run-clock{display:none}}
 </style>
 <div class="deck">
-<header><strong>Mad about Technology</strong><div class="toolbar"><button id="autoplay" type="button">Play 2 min</button><button id="chapters" type="button">Slides</button><button id="full" type="button">Full screen</button></div></header>
+<header><strong>Mad about Technology</strong><div class="toolbar"><button id="autoplay" type="button" aria-pressed="false">Play 2 min</button><button id="chapters" type="button">Slides</button><button id="full" type="button">Full screen</button></div></header>
 <main id="slides">
 <section class="slide active" data-title="Satellites and their uses">
   <div class="split">
@@ -205,7 +229,7 @@ footer .run-clock{font-size:.85rem;font-variant-numeric:tabular-nums;color:var(-
   </ol></div>
 </section>
 </main>
-<footer aria-label="Presentation controls"><span class="count" id="count">01 / 11</span><span id="slide-status" class="sr-only" role="status"></span><div class="progress" aria-hidden="true"><span id="bar"></span></div><span id="run-clock" class="run-clock" hidden></span><span class="small footer-hint">← / → to move</span><div class="footer-buttons"><button id="back" type="button">Back</button><button id="next" class="next" type="button">Next →</button></div></footer>
+<footer aria-label="Presentation controls"><div class="slide-position"><span class="count" id="count">01 / 11</span><span id="current-title" aria-hidden="true"></span></div><span id="slide-status" class="sr-only" role="status"></span><div class="progress" aria-hidden="true"><span id="bar"></span></div><span id="run-clock" class="run-clock" hidden></span><span class="small footer-hint">← / → to move</span><div class="footer-buttons"><button id="back" type="button">Back</button><button id="next" class="next" type="button">Next →</button></div></footer>
 </div>
 <dialog id="chapter-dialog" aria-labelledby="chapter-title"><h2 id="chapter-title">Slides</h2><div id="chapter-list"></div><form method="dialog"><button>Close</button></form></dialog>
 <script>
@@ -227,6 +251,7 @@ function stopRun() {
   runStart = null;
   clearInterval(runTimer);
   autoplay.textContent = 'Play 2 min';
+  autoplay.setAttribute('aria-pressed', 'false');
   runClock.hidden = true;
 }
 
@@ -254,6 +279,7 @@ autoplay.addEventListener('click', () => {
   if (runStart !== null) { stopRun(); return; }
   runStart = performance.now();
   autoplay.textContent = 'Stop autoplay';
+  autoplay.setAttribute('aria-pressed', 'true');
   runClock.hidden = false;
   updateRun();
   playSlideVideo();
@@ -296,6 +322,7 @@ function show(target) {
     chapterButtons[position].setAttribute('aria-current', String(active));
   }
   counter.textContent = `${String(index + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+  document.querySelector('#current-title').textContent = slides[index].dataset.title;
   bar.style.transform = `scaleX(${(index + 1) / slides.length})`;
   back.disabled = index === 0;
   next.textContent = index === slides.length - 1 ? 'Start again ↺' : 'Next →';
