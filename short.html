@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Satellites and Their Uses · Mad About Technology</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;padding:4vh 6vw;display:grid;grid-template-rows:auto 1fr auto;background:radial-gradient(ellipse at 78% 40%,#132f49,#071426 62%,#050d19);color:#f5f8ff;font: min(2vw,3.5vh)/1.42 "Segoe UI",sans-serif}
+header,footer{display:flex;align-items:center;gap:1em;font-size:.72em}
+header{justify-content:space-between;color:#adcae2;border-bottom:1px solid #395064;padding-bottom:1em}
+header b,.label{color:#84edd8;text-transform:uppercase;letter-spacing:.13em;font-size:.79em}
+main{display:grid;align-items:center}
+section:not([hidden]){display:grid;grid-template-columns:43% 54%;gap:3%;align-items:center}
+h1,h2{font-size:2.28em;letter-spacing:-.045em;line-height:1.07;margin:.24em 0 .42em;text-wrap:balance}
+p{margin:.6em 0;color:#d7e5f3}
+strong,figcaption{color:#ffd487}
+figure{margin:0;text-align:center}
+img,canvas,video{display:block;width:100%;max-height:56vh;object-fit:contain}
+figcaption{font-size:.85em;margin-top:.6em}
+a{color:#98ebdf;text-underline-offset:.2em}
+ul{list-style:none;padding:0;font-size:.88em}
+li{padding:.45em 0;border-bottom:1px solid #395064}
+button{font:inherit;font-weight:700;border:1px solid #7392ab;border-radius:2em;padding:.55em 1.5em;color:white;background:#12263a;cursor:pointer}
+#next{background:#84edd8;color:#071426}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:4px solid #ffd487;outline-offset:4px}
+progress{width:20vw;height:.35em;accent-color:#84edd8;margin-right:auto}
+#game p{font-size:.9em}
+@media(max-aspect-ratio:1/1){body{font-size:clamp(16px,3.7vw,30px)}section:not([hidden]){grid-template-columns:auto;gap:1em;padding:1em 0}img,canvas,video{max-height:32vh}progress{width:10vw}}
+</style>
+<header><b>Mad About Technology</b><span>Satellites and Their Uses</span></header>
+<main aria-live="polite">
+<section>
+<div><b class="label">01 / Satellites</b><h1>Is the Moon a satellite?</h1>
+<p>Yes! A satellite is something that travels around a planet or another body in space.</p>
+<p>The Moon is a natural satellite. People built the International Space Station (ISS). Both orbit Earth.</p></div>
+<figure><img id="earth" src="media/earth.webp" alt="Earth with India in sunlight"><figcaption>Can you spot India?</figcaption></figure>
+</section>
+<section hidden>
+<div><b class="label">02 / Orbit</b><h2>Why doesn’t it hit Earth?</h2>
+<p>Gravity pulls the satellite toward Earth. Watch what happens as we give it more sideways speed.</p>
+<p id="caption"></p></div>
+<figure><canvas id="orbit" width="1240" height="780" role="img"></canvas><figcaption id="figure"></figcaption></figure>
+</section>
+<section hidden>
+<div><b class="label">03 / Everyday uses</b><h2>How does a signal cross the horizon?</h2>
+<p>A dish sends a radio signal up. A satellite sends it back down to a distant dish.</p>
+<p>Other satellites track storms or send timing signals that help your phone find its position.</p></div>
+<figure><video id="relay" src="media/radio-relay.mp4" muted playsinline preload="auto" aria-label="A pulse travels from one dish to a satellite and down to another"></video><figcaption>Sending dish → Satellite → Receiving dish</figcaption></figure>
+</section>
+<section hidden id="game">
+<div><b class="label">04 / Your turn</b><h2>ORBIT: ISS RESCUE</h2>
+<p>Fly near the ISS. How many glowing rings can you clear in <strong>90 seconds</strong>?</p>
+<p>Steer with the left stick. R2 speeds up. L2 slows down. Triangle changes your view.</p>
+<p>TypeScript runs the flight rules, Three.js draws space in 3D and React shows your score.</p></div>
+<figure><img src="media/orbit.jpg" alt="Player approaching a glowing ring in ORBIT"><figcaption>The game simplifies flight so you can steer freely.</figcaption></figure>
+</section>
+<section hidden>
+<div><b class="label">05 / Sources</b><h2>What would your satellite do?</h2><p>Would you watch a storm, carry a message or help someone find their way?</p></div>
+<div><ul>
+<li>NASA · <a href="https://www.nasa.gov/general/what-is-a-satellite/">Satellites</a> and <a href="https://science.nasa.gov/learn/basics-of-space-flight/chapter3-4/">orbital motion</a></li>
+<li>NOAA · <a href="https://www.noaa.gov/jetstream/weather-satellites">Weather satellites</a> and <a href="https://oceanservice.noaa.gov/facts/gps.html">GPS</a></li>
+<li>ISRO · <a href="https://www.isro.gov.in/SpaceApplications.html">Satellite communications</a></li>
+<li>NASA Goddard · <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/">Blue Marble Earth image</a></li>
+<li>Pranay Vats · <a href="https://the-orbit-six.vercel.app/">ORBIT: ISS RESCUE</a></li>
+</ul><p>Radio relay animation from the original talk.</p></div>
+</section>
+</main>
+<footer><span id="count"></span><progress max="7" aria-label="Talk progress"></progress>
+<button id="back">← Back</button><button id="next">Next →</button></footer>
+<script>
+const slides = [...document.querySelectorAll('section')];
+const stops = [0,1,1,1,2,3,4];
+const figures = [
+  [.55,'Too slow','The path bends down and meets the ground.'],
+  [1,'Circular orbit','Earth curves away as fast as the satellite falls. It keeps missing the ground!'],
+  [1.5,'Escape path','With enough speed, it can escape Earth. Gravity still bends its path.']
+];
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const ctx = orbit.getContext('2d');
+ctx.scale(2,2);
+const orbitSlideIndex = 1;
+let step = 0, index = 0, flightFrame;
+function show(n) {
+  if (n < 0 || n >= stops.length) return;
+  step = n;
+  index = stops[n];
+  cancelAnimationFrame(flightFrame);
+  slides.forEach((s,i)=>s.hidden = i !== index);
+  count.textContent = (index+1)+' / '+slides.length;
+  document.querySelector('progress').value = n+1;
+  back.disabled = !n;
+  next.disabled = n === stops.length-1;
+  if (index === orbitSlideIndex) {
+    const [speed,name,description] = figures[n-1];
+    caption.textContent = description;
+    figure.textContent = 'Figure '+n+' / 3 · '+name;
+    orbit.setAttribute('aria-label', name+'. '+description);
+    drawOrbit(speed);
+  }
+  relay.pause();
+  if (index === 2) {
+    relay.currentTime = 0;
+    if (!motion.matches) relay.play().catch(()=>{});
+  }
+}
+back.onclick = ()=>show(step-1);
+next.onclick = ()=>show(step+1);
+document.addEventListener('keydown',e=>{
+  if (e.altKey || e.ctrlKey || e.metaKey || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
+  e.preventDefault();
+  if (!e.repeat) show(step+(e.key==='ArrowRight'?1:-1));
+});
+motion.onchange = ()=>show(step);
+earth.onload = ()=>{if(index===orbitSlideIndex) show(step)};
+show(0);
+function drawOrbit(speed) {
+  cancelAnimationFrame(flightFrame);
+  if (!ctx) return;
+  const points = [];
+  let x = 0, y = -1, vx = speed, vy = 0;
+  const dt = .014;
+  for (let step = 0; step < 450; step++) {
+    const distance = Math.hypot(x, y);
+    points.push([310+x*114, 198+y*114]);
+    if (distance < .57 || Math.abs(x) > 2.5 || Math.abs(y) > 1.54) break;
+    vx -= x/(distance**3)*dt;
+    vy -= y/(distance**3)*dt;
+    x += vx*dt;
+    y += vy*dt;
+  }
+  const started = performance.now();
+  function paint(now) {
+    ctx.clearRect(0, 0, 620, 390);
+    ctx.strokeStyle = '#24444e';
+    ctx.setLineDash([4, 7]);
+    ctx.beginPath(); ctx.arc(310,198,114,0,Math.PI*2);ctx.stroke();
+    ctx.setLineDash([]);
+    if (earth.complete && earth.naturalWidth) ctx.drawImage(earth,245,133,130,130);
+    else {ctx.fillStyle='#286486';ctx.beginPath();ctx.arc(310,198,65,0,Math.PI*2);ctx.fill();}
+    const limit = motion.matches ? points.length : Math.min(points.length, 1 + Math.floor(Math.max(0, now - started) * points.length / 1600));
+    ctx.strokeStyle = '#a8efdd';ctx.lineWidth = 3;
+    ctx.beginPath();ctx.moveTo(...points[0]);
+    for (const point of points.slice(1,limit)) ctx.lineTo(...point);
+    ctx.stroke();
+    ctx.fillStyle='#ffd487';ctx.beginPath();ctx.arc(...points[limit-1],8,0,Math.PI*2);ctx.fill();
+    if (limit < points.length && index === orbitSlideIndex) flightFrame = requestAnimationFrame(paint);
+  }
+  paint(started);
+}
+
+</script>
+</html>
