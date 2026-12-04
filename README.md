@@ -1,6 +1,10 @@
 # Satellites and Their Uses
 
-A self-paced talk for Mad About Technology. Open index.html or serve the folder as a static site. On Vercel use Other with no build command. No network is required for the talk. Back and Next or Left and Right move through five slides, including three orbit figures. The silent relay clip plays once on entry. Reduced motion shows the complete paths and a still relay diagram.
+A self-paced presentation for Mad About Technology. The default page, [index.html](index.html), has all 15 slides, including the interactive orbit and constellation figures, the game’s tech stack, Top Pilot, and sources. The slides and videos work offline when served with their media. Top Pilot uses a live connection to load scores.
+
+For a quick walkthrough, open [short.html](short.html). The five-slide version follows the two-minute guide below. It has three orbit figures and one muted relay animation. Back, Next, and the Left and Right arrow keys work in both versions.
+
+On Vercel, use the Other preset with no build command.
 
 ## Speaking guide · about two minutes including the animations
 
