@@ -83,3 +83,13 @@ header .header-topic { font-weight: 800; letter-spacing: .09em; text-align:right
   .slide:has(.figure-stage) .split > .enter:first-child { grid-template-columns:1fr; }
   .figure-stage canvas { max-height:35svh; }
 }
+
+.slide:has(.figure-stage) { padding-block: clamp(.7rem,2vh,1.5rem); }
+.slide:has(.figure-stage) p.lead { margin:0; max-width:none; }
+.slide:has(.figure-stage) .orbit-example { margin-top:0; }
+.figure-stage { padding:clamp(.55rem,1.25vh,1rem); }
+.figure-stage :is(#orbit-result,#star-caption) { min-height:0; margin:.25em 0; }
+@media (min-width:701px) {
+  .figure-stage canvas { height:clamp(160px,36vh,390px); }
+  .figure-stage .star-buttons { grid-template-columns:repeat(8,minmax(0,1fr)); }
+}
