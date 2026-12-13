@@ -167,7 +167,7 @@ h2{font-weight:850;font-size:clamp(2.4rem,5vw,5.55rem)}
 <link rel="stylesheet" href="cinema.css">
 <div id="deck-loading" hidden role="status" aria-live="polite"><i></i><strong>Preparing for orbit</strong></div>
 <div class="deck">
-<header><strong>Mad About Technology</strong><span class="header-topic">Satellites and their uses</span></header>
+<header><strong>Mad About Technology</strong><span class="header-topic">MADE BY PRANAY VATS (8C)</span></header>
 <main id="slides">
 <section class="slide active cover-slide" data-title="Satellites and their uses">
   <div class="split">
@@ -194,16 +194,16 @@ h2{font-weight:850;font-size:clamp(2.4rem,5vw,5.55rem)}
       <p class="small">Use the arrow buttons or ← and → to step through the three diagrams. Each starts at the same height.</p>
       <div class="fact orbit-example"><h3>Real example</h3><p>The International Space Station circles Earth roughly once every 90 minutes.</p></div>
     </div>
-    <figure class="figure panel enter">
+    <figure class="figure panel enter figure-stage">
       <div class="orbit-heading"><strong id="orbit-type">Too slow</strong><span class="small orbit-count" id="orbit-count">Figure 1 / 3</span></div>
       <canvas id="sim" width="620" height="390" role="img" aria-label="A slow launch curves down to Earth"></canvas>
-      <div class="orbit-sequence" role="group" aria-label="Launch speed">
+      <figcaption id="orbit-result" class="small" aria-live="polite">The satellite falls back to Earth. Diagram not to scale.</figcaption><div class="orbit-sequence" role="group" aria-label="Launch speed">
         <button type="button" data-speed=".55" aria-pressed="true">Too slow</button>
         <button type="button" data-speed="1" aria-pressed="false">Circular orbit</button>
         <button type="button" data-speed="1.5" aria-pressed="false">Escape path</button>
       </div>
       <div class="orbit-key"><span>Flight path</span><span>Satellite</span></div>
-      <figcaption id="orbit-result" class="small" aria-live="polite">The satellite falls back to Earth. Diagram not to scale.</figcaption>
+      
     </figure>
   </div>
 </section>
@@ -261,7 +261,7 @@ h2{font-weight:850;font-size:clamp(2.4rem,5vw,5.55rem)}
 <section class="slide" hidden data-title="The constellations behind the checkpoints">
   <div class="split">
     <div class="enter"><p class="eyebrow">Reading the night sky</p><h2>What are constellations?</h2><p class="lead">Astronomers divide the sky into 88 named regions called constellations. The familiar figures connect bright stars as we see them from Earth. Those stars can be very far apart in space.</p><p class="small">Eight ORBIT rings use constellation names. Four more have star names. Select a name to see the pattern that inspired its checkpoint sign.</p></div>
-    <figure class="figure panel enter"><canvas id="star-chart" width="620" height="310" role="img" aria-label="Star pattern for Orion"></canvas><div id="star-buttons" class="star-buttons" aria-label="Choose a constellation"></div><figcaption id="star-caption" class="small" aria-live="polite">Orion · The Hunter. Look for the three stars in his belt.</figcaption></figure>
+    <figure class="figure panel enter figure-stage"><div class="orbit-heading"><strong id="star-name">Orion</strong><span class="small" id="star-count">Figure 1 / 8</span></div><canvas id="star-chart" width="620" height="310" role="img" aria-label="Star pattern for Orion"></canvas><figcaption id="star-caption" aria-live="polite" class="small" aria-live="polite">Orion · The Hunter. Look for the three stars in his belt.</figcaption><div id="star-buttons" class="star-buttons" aria-label="Choose a constellation"></div></figure>
   </div>
 </section>
 <section class="slide" hidden data-title="Stars on the course">
@@ -364,7 +364,10 @@ const bar = document.querySelector('#bar');
 
 function manual(target) {
   const enteringBackwards = target === orbitSlideIndex && index > orbitSlideIndex;
-  show(target, enteringBackwards ? orbitFigures.length - 1 : 0);
+  const constellationSlide = starChart.closest('.slide');
+  const enteringStars = slides[target] === constellationSlide && slides[index] !== constellationSlide;
+  const star = enteringStars && target < index ? constellations.length - 1 : 0;
+  show(target, enteringBackwards ? orbitFigures.length - 1 : 0, star);
 }
 
 function step(direction) {
@@ -372,6 +375,13 @@ function step(direction) {
     const figure = orbitFigureIndex + direction;
     if (figure >= 0 && figure < orbitFigures.length) {
       selectOrbit(figure);
+      return;
+    }
+  }
+  if (slides[index].contains(starChart)) {
+    const choice = currentConstellation + direction;
+    if (choice >= 0 && choice < constellations.length) {
+      selectConstellation(choice);
       return;
     }
   }
@@ -432,7 +442,7 @@ async function refreshBoard() {
 }
 let index = 0;
 let flightFrame = 0;
-function show(target, firstOrbitFigure = 0) {
+function show(target, firstOrbitFigure = 0, firstConstellation = 0) {
   const destination = Math.max(0, Math.min(slides.length - 1, target));
   if (destination === index && counter.dataset.ready) return;
   const direction = destination < index ? -1 : 1;
@@ -461,7 +471,7 @@ function show(target, firstOrbitFigure = 0) {
   document.querySelector('#slide-status').textContent = `Slide ${index + 1} of ${slides.length}. ${slides[index].dataset.title}`;
   if (index === orbitSlideIndex) selectOrbit(firstOrbitFigure, true);
   else cancelAnimationFrame(flightFrame);
-  if (slides[index].contains(starChart)) drawStars(currentConstellation);
+  if (slides[index].contains(starChart)) selectConstellation(firstConstellation);
   else cancelAnimationFrame(starFrame);
   playSlideVideo();
   clearInterval(boardTimer);
@@ -521,6 +531,7 @@ function selectOrbit(figure, redraw = false) {
   orbitButtons.forEach((button, position) => button.setAttribute('aria-pressed', String(position === figure)));
   back.textContent = figure > 0 ? '← Figure' : 'Back';
   next.textContent = figure < orbitFigures.length - 1 ? 'Next figure →' : 'Slide 4 →';
+  revealFigure(canvas);
   drawOrbit(Number(orbitButtons[figure].dataset.speed));
 }
 function drawOrbit(speed) {
@@ -578,15 +589,31 @@ const starButtons = constellations.map(({name}, choice) => {
   button.type = 'button';
   button.textContent = name;
   button.setAttribute('aria-pressed', String(choice === currentConstellation));
-  button.addEventListener('click', () => {
-    currentConstellation = choice;
-    starButtons.forEach((item, position) => item.setAttribute('aria-pressed', String(position === choice)));
-    document.querySelector('#star-caption').textContent = `${name} · ${descriptions[choice]}`;
-    drawStars(choice);
-  });
+  button.addEventListener('click', () => selectConstellation(choice));
   document.querySelector('#star-buttons').append(button);
   return button;
 });
+function selectConstellation(choice) {
+  currentConstellation = choice;
+  const { name } = constellations[choice];
+  starButtons.forEach((button, position) => button.setAttribute('aria-pressed', String(position === choice)));
+  document.querySelector('#star-name').textContent = name;
+  document.querySelector('#star-count').textContent = `Figure ${choice + 1} / ${constellations.length}`;
+  document.querySelector('#star-caption').textContent = descriptions[choice];
+  back.textContent = choice > 0 ? '← Constellation' : 'Back';
+  next.textContent = choice < constellations.length - 1 ? 'Next constellation →' : 'Slide 11 →';
+  revealFigure(starChart);
+  drawStars(choice);
+}
+function revealFigure(canvas) {
+  const figure = canvas.closest('.figure-stage');
+  figure.getAnimations?.().forEach(animation => animation.cancel());
+  if (motion.matches) return;
+  figure.animate([
+    { opacity: .3, transform: 'translateY(10px) scale(.98)' },
+    { opacity: 1, transform: 'none' },
+  ], { duration: 520, easing: 'cubic-bezier(.18,.72,.24,1)' });
+}
 function drawStars(choice) {
   cancelAnimationFrame(starFrame);
   if (!starContext) return;

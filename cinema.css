@@ -55,3 +55,31 @@ h2 { font-size:clamp(34px,4.1vw,82px); line-height:1.04; }
   .documentary img { height:210px; }
   .sources { font-size:14px; }
 }
+
+header { text-transform: uppercase; }
+header .header-topic { font-weight: 800; letter-spacing: .09em; text-align:right; }
+.slide:has(.figure-stage) .split {
+  grid-template-columns: 1fr;
+  gap: clamp(.4rem,1.4vh,1.25rem);
+}
+.slide:has(.figure-stage) .split > .enter:first-child {
+  display: grid;
+  grid-template-columns: minmax(0,.85fr) minmax(0,1fr);
+  align-items: center;
+  gap: .4rem 2rem;
+}
+.slide:has(.figure-stage) h2 { font-size: clamp(28px,4.4vh,50px); margin: 0; }
+.slide:has(.figure-stage) .eyebrow { grid-column:1 / -1; margin-bottom:0; }
+.slide:has(.figure-stage) .lead { margin:0; font-size:clamp(15px,2.2vh,24px); }
+.slide:has(.figure-stage) .fact { grid-column:1 / -1; padding:.3em .75em; }
+.slide:has(.figure-stage) .fact h3,.slide:has(.figure-stage) .fact p { display:inline; margin-right:.4em; }
+.slide:has(.figure-stage) .small { margin:.15em 0; }
+.figure-stage { position:relative; background:radial-gradient(ellipse at 50% 48%,#122e4a,#040e1c 73%); }
+.figure-stage canvas { width:100%; max-height:40vh; object-fit:contain; background:transparent; }
+.figure-stage figcaption { text-align:center; font-weight:700; color:#eef7ff; font-size:clamp(16px,2.3vh,25px); }
+.figure-stage .orbit-heading strong { font-size:clamp(23px,3.4vh,40px); }
+.figure-stage :is(.orbit-sequence,.star-buttons) { justify-content:center; }
+@media(max-width:700px) {
+  .slide:has(.figure-stage) .split > .enter:first-child { grid-template-columns:1fr; }
+  .figure-stage canvas { max-height:35svh; }
+}
