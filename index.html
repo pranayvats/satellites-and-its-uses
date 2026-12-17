@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
+<script>if (location.hash === "#audience") document.documentElement.classList.add("audience");</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Satellites and Their Uses · Mad About Technology</title>
@@ -168,6 +169,7 @@ footer{background:linear-gradient(180deg,#192647f2,#0b1535fa);box-shadow:inset 0
 @media print{#deck-loading{display:none!important}}
 </style>
 <link rel="stylesheet" href="cinema.css">
+<link rel="stylesheet" href="presenter.css">
 <div id="deck-loading" hidden role="status" aria-live="polite"><i></i><strong>Preparing for orbit</strong></div>
 <div class="deck">
 <header><strong>Mad About Technology</strong><span class="header-topic">MADE BY PRANAY VATS (8C)</span></header>
@@ -194,7 +196,7 @@ footer{background:linear-gradient(180deg,#192647f2,#0b1535fa);box-shadow:inset 0
       <p class="eyebrow">Three ways to launch</p>
       <h2>How do they stay up?</h2>
       <p class="lead">Gravity pulls a satellite toward Earth. With the right sideways speed, it falls around the planet and keeps missing the ground.</p>
-      <p class="small">Use the arrow buttons or ← and → to step through the three diagrams. Each starts at the same height.</p>
+      <p class="small"><span class="presenter-only">Use the arrow buttons or ← and → to step through the three diagrams.</span> Each starts at the same height.</p>
       <div class="fact orbit-example"><h3>Real example</h3><p>The International Space Station circles Earth roughly once every 90 minutes.</p></div>
     </div>
     <figure class="figure panel enter figure-stage">
@@ -263,7 +265,7 @@ footer{background:linear-gradient(180deg,#192647f2,#0b1535fa);box-shadow:inset 0
 </section>
 <section class="slide" hidden data-title="The constellations behind the checkpoints">
   <div class="split">
-    <div class="enter"><p class="eyebrow">Reading the night sky</p><h2>What are constellations?</h2><p class="lead">Astronomers divide the sky into 88 named regions called constellations. The familiar figures connect bright stars as we see them from Earth. Those stars can be very far apart in space.</p><p class="small">Eight ORBIT rings use constellation names. Four more have star names. Select a name to see the pattern that inspired its checkpoint sign.</p></div>
+    <div class="enter"><p class="eyebrow">Reading the night sky</p><h2>What are constellations?</h2><p class="lead">Astronomers divide the sky into 88 named regions called constellations. The familiar figures connect bright stars as we see them from Earth. Those stars can be very far apart in space.</p><p class="small">Eight ORBIT rings use constellation names. Four more have star names. <span class="presenter-only">Select a name to see the pattern that inspired its checkpoint sign.</span></p></div>
     <figure class="figure panel enter figure-stage"><div class="orbit-heading"><strong id="star-name">Orion</strong><span class="small" id="star-count">Figure 1 / 8</span></div><canvas id="star-chart" width="620" height="310" role="img" aria-label="Star pattern for Orion"></canvas><figcaption id="star-caption" aria-live="polite" class="small" aria-live="polite">Orion · The Hunter. Look for the three stars in his belt.</figcaption><div id="star-buttons" class="star-buttons" aria-label="Choose a constellation"></div></figure>
   </div>
 </section>
@@ -356,7 +358,8 @@ footer{background:linear-gradient(180deg,#192647f2,#0b1535fa);box-shadow:inset 0
   </ol></div>
 </section>
 </main>
-<footer aria-label="Presentation controls"><div class="slide-position"><span class="count" id="count">01 / 15</span><span id="current-title" aria-hidden="true"></span></div><span id="slide-status" class="sr-only" role="status"></span><div class="progress" aria-hidden="true"><span id="bar"></span></div><span class="small footer-hint">← / → to move</span><div class="footer-buttons"><button id="back" type="button">Back</button><button id="next" class="next" type="button">Next →</button></div></footer>
+<footer aria-label="Presentation controls"><div class="slide-position"><span class="count" id="count">01 / 15</span><span id="current-title" aria-hidden="true"></span></div><span id="slide-status" class="sr-only" role="status"></span><div class="progress" aria-hidden="true"><span id="bar"></span></div><span class="small footer-hint">← / → to move</span><div class="footer-buttons"><button id="present" type="button" aria-pressed="false">Presenter mode</button><button id="back" type="button">Back</button><button id="next" class="next" type="button">Next →</button></div></footer>
+<script src="presenter.js"></script>
 </div>
 <script>
 const slides = [...document.querySelectorAll('.slide')];
@@ -476,6 +479,7 @@ function show(target, firstOrbitFigure = 0, firstConstellation = 0) {
   else cancelAnimationFrame(flightFrame);
   if (slides[index].contains(starChart)) selectConstellation(firstConstellation);
   else cancelAnimationFrame(starFrame);
+  if (index !== orbitSlideIndex && !slides[index].contains(starChart)) document.dispatchEvent(new Event('slidechange'));
   playSlideVideo();
   clearInterval(boardTimer);
   boardRequest?.abort();
@@ -536,6 +540,7 @@ function selectOrbit(figure, redraw = false) {
   next.textContent = figure < orbitFigures.length - 1 ? 'Next figure →' : 'Slide 4 →';
   revealFigure(canvas);
   drawOrbit(Number(orbitButtons[figure].dataset.speed));
+  document.dispatchEvent(new Event('slidechange'));
 }
 function drawOrbit(speed) {
   cancelAnimationFrame(flightFrame);
@@ -607,6 +612,7 @@ function selectConstellation(choice) {
   next.textContent = choice < constellations.length - 1 ? 'Next constellation →' : 'Slide 11 →';
   revealFigure(starChart);
   drawStars(choice);
+  document.dispatchEvent(new Event('slidechange'));
 }
 function revealFigure(canvas) {
   const figure = canvas.closest('.figure-stage');
@@ -681,6 +687,14 @@ motion.addEventListener('change', () => {
   if (slides[index].contains(starChart)) drawStars(currentConstellation);
   playSlideVideo();
 });
+connectPresenter(
+  () => ({slide:index, orbit:orbitFigureIndex, star:currentConstellation}),
+  ({slide, orbit, star}) => {
+    if (slide !== index) show(slide, orbit, star);
+    else if (slide === orbitSlideIndex) selectOrbit(orbit);
+    else if (slides[index].contains(starChart)) selectConstellation(star);
+  }
+);
 show(0);
 </script>
 <!-- Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans) PlusJakartaSans-Italic[wght].ttf: Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans)

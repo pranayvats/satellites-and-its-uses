@@ -6,6 +6,14 @@ For a quick walkthrough, open [short.html](short.html). The five-slide version f
 
 On Vercel, use the Other preset with no build command.
 
+## Present on two screens
+
+1. Connect the projector. On Windows, press Windows + P and choose **Extend**.
+2. Open either deck on the laptop and choose **Presenter mode**. Allow pop-ups if prompted.
+3. Drag the audience window to the projector. Double-click its slide for full screen.
+4. Use Back, Next, the arrow keys or the figure buttons on the laptop. Arrow keys work with either window focused. The audience sees the slide without controls.
+5. Choose **End presenter mode** on the laptop to close the audience window. Closing it manually also leaves the current slide in place.
+
 ## Speaking guide · about two minutes including the animations
 
 ### 1 · 20 seconds

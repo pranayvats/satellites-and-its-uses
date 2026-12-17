@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
+<script>if (location.hash === "#audience") document.documentElement.classList.add("audience");</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Satellites and Their Uses · Mad About Technology</title>
 <style>
@@ -29,6 +30,7 @@ progress{width:20vw;height:.35em;accent-color:#84edd8;margin-right:auto}
 @media(max-aspect-ratio:1/1){body{font-size:clamp(16px,3.7vw,30px)}section:not([hidden]){grid-template-columns:auto;gap:1em;padding:1em 0}img,canvas,video{max-height:32vh}progress{width:10vw}}
 header{text-transform:uppercase;gap:.5em;flex-wrap:wrap}.credit{font-weight:700}
 </style>
+<link rel="stylesheet" href="presenter.css">
 <header><b>Mad About Technology</b><span>Satellites and Their Uses</span><span class="credit">MADE BY PRANAY VATS (8C)</span></header>
 <main aria-live="polite">
 <section>
@@ -68,7 +70,8 @@ header{text-transform:uppercase;gap:.5em;flex-wrap:wrap}.credit{font-weight:700}
 </section>
 </main>
 <footer><span id="count"></span><progress max="7" aria-label="Talk progress"></progress>
-<button id="back">← Back</button><button id="next">Next →</button></footer>
+<button id="present" type="button" aria-pressed="false">Presenter mode</button><button id="back">← Back</button><button id="next">Next →</button></footer>
+<script src="presenter.js"></script>
 <script>
 const slides = [...document.querySelectorAll('section')];
 const stops = [0,1,1,1,2,3,4];
@@ -85,6 +88,7 @@ let step = 0, index = 0, flightFrame;
 function show(n) {
   if (n < 0 || n >= stops.length) return;
   step = n;
+  document.dispatchEvent(new Event('slidechange'));
   index = stops[n];
   cancelAnimationFrame(flightFrame);
   slides.forEach((s,i)=>s.hidden = i !== index);
@@ -114,6 +118,7 @@ document.addEventListener('keydown',e=>{
 });
 motion.onchange = ()=>show(step);
 earth.onload = ()=>{if(index===orbitSlideIndex) show(step)};
+connectPresenter(() => step, show);
 show(0);
 function drawOrbit(speed) {
   cancelAnimationFrame(flightFrame);
