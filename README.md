@@ -6,6 +6,17 @@ For a quick walkthrough, open [short.html](short.html). The five-slide version f
 
 On Vercel, use the Other preset with no build command.
 
+## Full deck in two minutes
+
+Use the arrows for slides only. Pick a speed on slide 3 or a star pattern on slide 10 with its own button. For a quick tour, read just the main prompt and point to the picture. The extra facts are for visitors who stay longer.
+
+| Time | Slides | What to show |
+| --- | --- | --- |
+| 0–30 s | 1–4 | Watch Earth turn. Name the Moon, then compare the three launch speeds and orbit heights. |
+| 30–62 s | 5–8 | Point to the GPS signals, storm, eight-second TV relay and star nursery. |
+| 62–94 s | 9–12 | Explain the race, point out Orion’s belt, find north and name one spacecraft. |
+| 94–120 s | 13–15 | Follow one controller press through the game, check the scores and leave the sources on screen. |
+
 ## Present on two screens
 
 1. Connect the projector. On Windows, press Windows + P and choose **Extend**.
@@ -22,9 +33,9 @@ Who saw the Moon last night? It’s a satellite! A satellite travels around anot
 ### 2 · 35 seconds
 Imagine throwing a ball sideways. Gravity pulls it down. In this first picture, our satellite falls to Earth too. What if we give it more speed?
 
-[Next] Now Earth curves away underneath it as fast as it falls. It keeps missing the ground. That’s a circular orbit.
+[Circular orbit] Now Earth curves away underneath it as fast as it falls. It keeps missing the ground. That’s a circular orbit.
 
-[Next] Faster still, and it can escape. See how gravity still bends the path? These pictures leave out air resistance.
+[Escape path] Faster still, and it can escape. See how gravity still bends the path? These pictures leave out air resistance.
 
 ### 3 · 25 seconds
 Watch the yellow pulse. The dishes are too far apart to see each other. A satellite can see both. It receives a signal and sends it back down. Other satellites help us watch cyclones. Your phone uses timing signals from several satellites to work out where you are.
