@@ -43,3 +43,16 @@ a:hover { color:#ffd28e }
   width:1.15em; height:1.15em; margin-right:.45em; vertical-align:-.2em;
   fill:none; stroke:currentColor; stroke-linejoin:round; stroke-width:1.8;
 }
+
+.steps { list-style:decimal; margin:.35em 0; padding-left:1.55em; line-height:1.4; font-size:clamp(16px,2.05vh,24px) }
+.steps li::marker { color:#94dcff; font-weight:800 }
+.slide .panel { border-color:#375674 }
+.slide .eyebrow,.orbit-heading strong { text-transform:uppercase }
+.slide .frame-cycle li { background:#153854; color:#effaff; font-weight:700 }
+.slide .frame-cycle li::after { color:#ffda96 }
+.slide .figure-stage button[aria-pressed=true] { color:#071628; background:#aee5ff; box-shadow:none }
+.slide .lead { text-wrap:pretty }
+.slide h2 { text-wrap:balance }
+@media(prefers-reduced-motion:reduce) {
+  .slide.active .enter,.slide.active .stack>article { animation:none }
+}
