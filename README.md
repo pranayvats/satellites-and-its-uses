@@ -1,6 +1,6 @@
 # Satellites and Their Uses
 
-A self-paced presentation for Mad About Technology. The default page, [index.html](index.html), has all 15 slides, including the interactive orbit and constellation figures, the game’s tech stack, Top Pilot, and sources. The slides and videos work offline when served with their media. Top Pilot uses a live connection to load scores.
+A self-paced interactive presentation about satellites and orbits. The default page, [index.html](index.html), has all 15 slides, including the interactive orbit and constellation figures, the game’s tech stack, Top Pilot, and sources. The slides and videos work offline when served with their media. Top Pilot uses a live connection to load scores.
 
 For a quick walkthrough, open [short.html](short.html). The five-slide version follows the two-minute guide below. It has three orbit figures and one muted relay animation. Back, Next, and the Left and Right arrow keys work in both versions.
 
